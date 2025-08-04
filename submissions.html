@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VulnVault | Submissions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        secondary: '#6B7280',
+                        success: '#10B981',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                        info: '#60A5FA',
+                        dark: {
+                            100: '#374151',
+                            200: '#1F2937',
+                            300: '#111827',
+                            400: '#0F172A',
+                            500: '#0A0F1C'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="theme-body font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar - Same as index.html with mobile improvements -->
+        <aside class="w-64 bg-dark-500 border-r border-gray-800 shadow-lg transform transition-all duration-300 ease-in-out lg:translate-x-0 hidden lg:block" id="sidebar">
+            <!-- Mobile Navigation Header (only visible on mobile) -->
+            <div class="mobile-nav-header hidden">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded flex items-center justify-center mr-3">
+                        <i class="fas fa-shield-alt text-black text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">VulnVault</span>
+                </div>
+                <button class="mobile-close-btn" id="mobile-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Regular sidebar header -->
+            <div class="p-6 border-b border-gray-800">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded flex items-center justify-center mr-3">
+                        <i class="fas fa-shield-alt text-black text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">VulnVault</span>
+                </div>
+            </div>
+            
+            <nav class="px-4 py-4">
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">Main</h3>
+                    <ul>
+                        <li class="mb-1">
+                            <a href="index.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-chart-pie w-5 h-5 mr-3"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="submissions.html" class="flex items-center px-3 py-2.5 text-black bg-white rounded-md">
+                                <i class="fas fa-bug w-5 h-5 mr-3"></i>
+                                <span>Submissions</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="reports.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-file-alt w-5 h-5 mr-3"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="payouts.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-hand-holding-usd w-5 h-5 mr-3"></i>
+                                <span>Payouts</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Same other sidebar sections as index.html -->
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">Communication</h3>
+                    <ul>
+                        <li class="mb-1">
+                            <a href="communications.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-comment-alt w-5 h-5 mr-3"></i>
+                                <span>Messages</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="notifications.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-bell w-5 h-5 mr-3"></i>
+                                <span>Notifications</span>
+                                <span class="ml-auto bg-red-500 text-white text-xs font-semibold px-1.5 py-0.5 rounded-full">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">Settings</h3>
+                    <ul>
+                        <li class="mb-1">
+                            <a href="profile.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-user-circle w-5 h-5 mr-3"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="settings.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-cog w-5 h-5 mr-3"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="absolute bottom-0 w-full p-4 border-t border-gray-800">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center mr-3">
+                        <span class="text-sm font-semibold text-white">SR</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-white">Sarah Robinson</p>
+                        <p class="text-xs text-gray-400">Security Researcher</p>
+                    </div>
+                    <div class="ml-auto">
+                        <button class="text-gray-400 hover:text-white">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Improved Mobile Menu Toggle -->
+        <div class="fixed lg:hidden bottom-6 right-6 z-50">
+            <button id="mobile-menu-btn" class="bg-white text-black p-3 rounded-full shadow-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Main Content with improved mobile layout -->
+        <main class="flex-1 overflow-y-auto bg-dark-400">
+            <div class="p-4 md:p-6">
+                <!-- Top Bar with improved mobile layout -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-6">
+                    <h1 class="text-2xl font-bold text-white mb-4 lg:mb-0 flex items-center">
+                        <i class="fas fa-bug text-white mr-3"></i>
+                        VulnVault Submissions
+                    </h1>
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="relative w-full sm:w-auto">
+                            <input type="text" placeholder="Search submissions..." class="bg-dark-300 text-gray-300 border border-gray-700 rounded-md py-2 pl-10 pr-4 w-full focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500">
+                            <i class="fas fa-search text-gray-400 absolute left-3 top-2.5"></i>
+                        </div>
+                        
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-md flex items-center justify-center hover:bg-blue-700 transition-colors">
+                            <i class="fas fa-plus mr-2"></i> New Submission
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Filters with better mobile layout -->
+                <div class="bg-dark-300 rounded-lg border border-gray-800 p-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 filter-grid">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Status</label>
+                            <select class="w-full bg-dark-400 border border-gray-700 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Statuses</option>
+                                <option value="pending">Pending</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="rejected">Rejected</option>
+                                <option value="duplicate">Duplicate</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Severity</label>
+                            <select class="w-full bg-dark-400 border border-gray-700 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Severities</option>
+                                <option value="critical">Critical</option>
+                                <option value="high">High</option>
+                                <option value="medium">Medium</option>
+                                <option value="low">Low</option>
+                                <option value="info">Informational</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Company</label>
+                            <select class="w-full bg-dark-400 border border-gray-700 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Companies</option>
+                                <option value="techcorp">TechCorp</option>
+                                <option value="securecorp">SecureCorp</option>
+                                <option value="fintech">FinTech Inc</option>
+                                <option value="eshop">E-Shop Global</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-1">Date Range</label>
+                            <select class="w-full bg-dark-400 border border-gray-700 rounded-md px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="all">All Time</option>
+                                <option value="today">Today</option>
+                                <option value="week">This Week</option>
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year">This Year</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 flex flex-col sm:flex-row sm:justify-end gap-2">
+                        <button class="bg-gray-700 text-white px-4 py-2 rounded-md text-sm hover:bg-gray-600 transition-colors w-full sm:w-auto">Reset Filters</button>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-md text-sm hover:bg-blue-700 transition-colors w-full sm:w-auto">Apply Filters</button>
+                    </div>
+                </div>
+                
+                <!-- Submissions Table with responsive improvements -->
+                <div class="bg-dark-300 rounded-lg border border-gray-800 shadow-md overflow-hidden">
+                    <div class="overflow-x-auto responsive-table">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="text-left text-xs font-semibold text-gray-400 border-b border-gray-800 bg-dark-400">
+                                    <th class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            ID
+                                        </div>
+                                    </th>
+                                    <th class="p-4">Title</th>
+                                    <th class="p-4">Company</th>
+                                    <th class="p-4">Severity</th>
+                                    <th class="p-4">Status</th>
+                                    <th class="p-4">Reward</th>
+                                    <th class="p-4">Submitted</th>
+                                    <th class="p-4">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            <span class="text-gray-300">#BUG-429</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-white">SQL Injection in User API</div>
+                                        <div class="text-xs text-gray-400 mt-1">Vulnerable endpoint allows direct database access</div>
+                                    </td>
+                                    <td class="p-4 text-gray-300">TechCorp</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-red-900/30 text-red-500 rounded text-xs font-medium">Critical</span></td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-green-900/30 text-green-500 rounded text-xs font-medium">Accepted</span></td>
+                                    <td class="p-4 text-green-500">$3,500</td>
+                                    <td class="p-4 text-gray-300">Apr 12, 2023</td>
+                                    <td class="p-4">
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-blue-500 hover:text-blue-400" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="p-1 text-green-500 hover:text-green-400" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-red-500 hover:text-red-400" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            <span class="text-gray-300">#BUG-428</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-white">XSS in Comments</div>
+                                        <div class="text-xs text-gray-400 mt-1">Stored XSS vulnerability in comment system</div>
+                                    </td>
+                                    <td class="p-4 text-gray-300">SecureCorp</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-orange-900/30 text-orange-500 rounded text-xs font-medium">High</span></td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-yellow-900/30 text-yellow-500 rounded text-xs font-medium">Pending</span></td>
+                                    <td class="p-4 text-gray-400">--</td>
+                                    <td class="p-4 text-gray-300">Apr 10, 2023</td>
+                                    <td class="p-4">
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-blue-500 hover:text-blue-400" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="p-1 text-green-500 hover:text-green-400" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-red-500 hover:text-red-400" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <!-- More rows -->
+                                <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            <span class="text-gray-300">#BUG-427</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-white">CSRF in Account Settings</div>
+                                        <div class="text-xs text-gray-400 mt-1">No CSRF protection on account update</div>
+                                    </td>
+                                    <td class="p-4 text-gray-300">FinTech Inc</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-blue-900/30 text-blue-500 rounded text-xs font-medium">Medium</span></td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-green-900/30 text-green-500 rounded text-xs font-medium">Accepted</span></td>
+                                    <td class="p-4 text-green-500">$1,500</td>
+                                    <td class="p-4 text-gray-300">Apr 8, 2023</td>
+                                    <td class="p-4">
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-blue-500 hover:text-blue-400" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="p-1 text-green-500 hover:text-green-400" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-red-500 hover:text-red-400" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            <span class="text-gray-300">#BUG-426</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-white">Open Redirect Vulnerability</div>
+                                        <div class="text-xs text-gray-400 mt-1">Redirect parameter is not validated</div>
+                                    </td>
+                                    <td class="p-4 text-gray-300">E-Shop Global</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-gray-900/30 text-gray-400 rounded text-xs font-medium">Low</span></td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-red-900/30 text-red-500 rounded text-xs font-medium">Rejected</span></td>
+                                    <td class="p-4 text-gray-400">$0</td>
+                                    <td class="p-4 text-gray-300">Apr 5, 2023</td>
+                                    <td class="p-4">
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-blue-500 hover:text-blue-400" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="p-1 text-green-500 hover:text-green-400" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-red-500 hover:text-red-400" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                    <td class="p-4">
+                                        <div class="flex items-center">
+                                            <input type="checkbox" class="mr-2 bg-dark-400 border-gray-600">
+                                            <span class="text-gray-300">#BUG-425</span>
+                                        </div>
+                                    </td>
+                                    <td class="p-4">
+                                        <div class="font-medium text-white">Authentication Bypass</div>
+                                        <div class="text-xs text-gray-400 mt-1">JWT token validation flaw</div>
+                                    </td>
+                                    <td class="p-4 text-gray-300">TechCorp</td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-red-900/30 text-red-500 rounded text-xs font-medium">Critical</span></td>
+                                    <td class="p-4"><span class="px-2 py-1 bg-green-900/30 text-green-500 rounded text-xs font-medium">Accepted</span></td>
+                                    <td class="p-4 text-green-500">$5,000</td>
+                                    <td class="p-4 text-gray-300">Apr 2, 2023</td>
+                                    <td class="p-4">
+                                        <div class="flex space-x-2">
+                                            <button class="p-1 text-blue-500 hover:text-blue-400" title="View Details">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            <button class="p-1 text-green-500 hover:text-green-400" title="Edit">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="p-1 text-red-500 hover:text-red-400" title="Delete">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination with mobile improvements -->
+                    <div class="border-t border-gray-800 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div class="text-sm text-gray-400 text-center sm:text-left">
+                            Showing <span class="font-medium text-white">1</span> to <span class="font-medium text-white">5</span> of <span class="font-medium text-white">42</span> entries
+                        </div>
+                        <div class="flex justify-center sm:justify-end space-x-2">
+                            <button class="px-3 py-1 border border-gray-700 rounded-md bg-dark-400 text-gray-400 hover:bg-dark-200 transition-colors">Previous</button>
+                            <button class="px-3 py-1 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors">1</button>
+                            <button class="px-3 py-1 border border-gray-700 rounded-md bg-dark-400 text-gray-300 hover:bg-dark-200 transition-colors">2</button>
+                            <button class="px-3 py-1 border border-gray-700 rounded-md bg-dark-400 text-gray-300 hover:bg-dark-200 transition-colors">3</button>
+                            <button class="px-3 py-1 border border-gray-700 rounded-md bg-dark-400 text-gray-300 hover:bg-dark-200 transition-colors">Next</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Mobile menu toggle - keeping original code as requested
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const sidebar = document.querySelector('aside');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('z-50');
+            sidebar.classList.toggle('inset-0');
+            sidebar.classList.toggle('mobile-menu-active');
+            
+            // Show mobile navigation header
+            const mobileHeader = document.querySelector('.mobile-nav-header');
+            if (mobileHeader) {
+                mobileHeader.classList.toggle('hidden');
+                mobileHeader.classList.toggle('flex');
+            }
+        });
+        
+        // Add close button functionality
+        const closeBtn = document.getElementById('mobile-close-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                const sidebar = document.querySelector('aside');
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('fixed', 'z-50', 'inset-0', 'mobile-menu-active');
+                
+                // Hide mobile navigation header
+                const mobileHeader = document.querySelector('.mobile-nav-header');
+                if (mobileHeader) {
+                    mobileHeader.classList.add('hidden');
+                    mobileHeader.classList.remove('flex');
+                }
+            });
+        }
+
+        // Add theme toggle functionality to the submissions page
+        const themeToggle = document.getElementById('theme-toggle');
+        
+        // Check for saved theme preference or use default
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.replace('dark', 'light');
+            document.body.classList.add('light');
+            document.body.classList.remove('dark');
+            themeToggle.checked = true;
+            
+            // Update any theme-dependent elements
+            updateThemeElements('light');
+        }
+        
+        // Toggle theme on switch change
+        themeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                document.documentElement.classList.replace('dark', 'light');
+                document.body.classList.add('light');
+                document.body.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+                
+                // Update theme-dependent elements
+                updateThemeElements('light');
+            } else {
+                document.documentElement.classList.replace('light', 'dark');
+                document.body.classList.add('dark');
+                document.body.classList.remove('light');
+                localStorage.setItem('theme', 'dark');
+                
+                // Update theme-dependent elements
+                updateThemeElements('dark');
+            }
+        });
+        
+        function updateThemeElements(theme) {
+            // IMPORTANT: Preserve layout classes when updating theme
+            
+            // Get the sidebar element
+            const sidebar = document.getElementById('sidebar');
+            
+            // Remember the visibility state before changing classes
+            const isSidebarHidden = sidebar.classList.contains('hidden');
+            const sidebarClasses = {
+                transform: Array.from(sidebar.classList).filter(cls => cls.includes('transform') || cls.includes('translate')),
+                layout: Array.from(sidebar.classList).filter(cls => cls.includes('lg:') || cls === 'hidden' || cls === 'block' || cls === 'fixed' || cls === 'z-50' || cls === 'inset-0' || cls === 'mobile-menu-active' || cls === 'w-64')
+            };
+            
+            // Update background colors without affecting layout
+            if (theme === 'light') {
+                sidebar.classList.remove('bg-dark-500', 'border-gray-800');
+                sidebar.classList.add('bg-light-200', 'border-gray-200');
+            } else {
+                sidebar.classList.add('bg-dark-500', 'border-gray-800');
+                sidebar.classList.remove('bg-light-200', 'border-gray-200');
+            }
+            
+            // Restore layout classes that might have been removed
+            sidebarClasses.layout.forEach(cls => {
+                if (cls === 'hidden' && !isSidebarHidden) return;
+                if (!sidebar.classList.contains(cls)) {
+                    sidebar.classList.add(cls);
+                }
+            });
+            
+            sidebarClasses.transform.forEach(cls => {
+                if (!sidebar.classList.contains(cls)) {
+                    sidebar.classList.add(cls);
+                }
+            });
+            
+            // Main content area
+            const mainElement = document.querySelector('main');
+            if (mainElement) {
+                // Keep the flex-1 and overflow classes intact
+                const hasOverflow = mainElement.classList.contains('overflow-y-auto');
+                
+                if (theme === 'light') {
+                    mainElement.classList.remove('bg-dark-400');
+                    mainElement.classList.add('bg-white');
+                } else {
+                    mainElement.classList.add('bg-dark-400');
+                    mainElement.classList.remove('bg-white');
+                }
+                
+                // Ensure overflow class is preserved
+                if (hasOverflow && !mainElement.classList.contains('overflow-y-auto')) {
+                    mainElement.classList.add('overflow-y-auto');
+                }
+                
+                // Ensure flex-1 class is preserved
+                if (!mainElement.classList.contains('flex-1')) {
+                    mainElement.classList.add('flex-1');
+                }
+            }
+            
+            // Update all dark background elements without touching layout classes
+            document.querySelectorAll('[class*="bg-dark"], .bg-card, .stats-card').forEach(element => {
+                // Store layout classes before changing
+                const flexClasses = Array.from(element.classList).filter(cls => 
+                    cls.startsWith('flex') || cls.startsWith('grid') || 
+                    cls.startsWith('p-') || cls.startsWith('m-') ||
+                    cls.includes('col-') || cls.includes('row-') ||
+                    cls.includes('gap-') || cls.includes('space-')
+                );
+                
+                if (theme === 'light') {
+                    // Replace dark backgrounds with light equivalents
+                    if (element.classList.contains('bg-dark-300')) {
+                        element.classList.remove('bg-dark-300');
+                        element.classList.add('bg-light-100');
+                    } else if (element.classList.contains('bg-dark-400')) {
+                        element.classList.remove('bg-dark-400');
+                        element.classList.add('bg-light-100');
+                    } else if (element.classList.contains('bg-dark-500')) {
+                        element.classList.remove('bg-dark-500');
+                        element.classList.add('bg-light-200');
+                    } else if (element.classList.contains('bg-dark-200')) {
+                        element.classList.remove('bg-dark-200');
+                        element.classList.add('bg-light-300');
+                    }
+                    
+                    // Update borders
+                    element.classList.remove('border-gray-800');
+                    element.classList.add('border-gray-200');
+                } else {
+                    // Restore dark backgrounds
+                    if (element.classList.contains('bg-light-100')) {
+                        element.classList.remove('bg-light-100');
+                        element.classList.add(element.dataset.originalDarkClass || 'bg-dark-300');
+                    } else if (element.classList.contains('bg-light-200')) {
+                        element.classList.remove('bg-light-200');
+                        element.classList.add(element.dataset.originalDarkClass || 'bg-dark-500');
+                    } else if (element.classList.contains('bg-light-300')) {
+                        element.classList.remove('bg-light-300');
+                        element.classList.add(element.dataset.originalDarkClass || 'bg-dark-200');
+                    }
+                    
+                    // Update borders
+                    element.classList.remove('border-gray-200');
+                    element.classList.add('border-gray-800');
+                }
+                
+                // Restore layout classes
+                flexClasses.forEach(cls => {
+                    if (!element.classList.contains(cls)) {
+                        element.classList.add(cls);
+                    }
+                });
+            });
+            
+            // Store original dark classes for proper restoration
+            if (theme === 'dark' && !document.darkClassesStored) {
+                document.querySelectorAll('[class*="bg-dark"]').forEach(element => {
+                    const darkClasses = Array.from(element.classList).filter(cls => cls.startsWith('bg-dark'));
+                    if (darkClasses.length > 0) {
+                        element.dataset.originalDarkClass = darkClasses[0];
+                    }
+                });
+                document.darkClassesStored = true;
+            }
+            
+            // Update text colors without changing structural classes
+            document.querySelectorAll('.text-white, .text-gray-300, .text-gray-400, .text-gray-900, .text-gray-700, .text-gray-600').forEach(element => {
+                if (theme === 'light') {
+                    if (element.classList.contains('text-white')) {
+                        element.classList.remove('text-white');
+                        element.classList.add('text-gray-900');
+                    } else if (element.classList.contains('text-gray-300')) {
+                        element.classList.remove('text-gray-300');
+                        element.classList.add('text-gray-700');
+                    } else if (element.classList.contains('text-gray-400')) {
+                        element.classList.remove('text-gray-400');
+                        element.classList.add('text-gray-600');
+                    }
+                } else {
+                    if (element.classList.contains('text-gray-900')) {
+                        element.classList.remove('text-gray-900');
+                        element.classList.add('text-white');
+                    } else if (element.classList.contains('text-gray-700')) {
+                        element.classList.remove('text-gray-700');
+                        element.classList.add('text-gray-300');
+                    } else if (element.classList.contains('text-gray-600')) {
+                        element.classList.remove('text-gray-600');
+                        element.classList.add('text-gray-400');
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
+                    } else if (element.classList.contains('text-gray-700')) {
+                        element.classList.remove('text-gray-700');
+                        element.classList.add('text-gray-300');
+                    } else if (element.classList.contains('text-gray-600')) {
+                        element.classList.remove('text-gray-600');
+                        element.classList.add('text-gray-400');
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

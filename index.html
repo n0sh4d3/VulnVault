@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VulnVault | Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ffffff',
+                        secondary: '#333333',
+                        success: '#10B981',
+                        danger: '#EF4444',
+                        warning: '#F59E0B',
+                        info: '#60A5FA',
+                        dark: {
+                            100: '#1a1a1a',
+                            200: '#0a0a0a',
+                            300: '#0a0a0a',
+                            400: '#000000',
+                            500: '#000000'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ensure selected nav items always have black text on white background */
+        .nav-selected, 
+        .nav-selected i,
+        .nav-selected span {
+            color: black !important;
+        }
+    </style>
+</head>
+<body class="theme-body font-sans min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Sidebar with improved mobile experience -->
+        <aside class="w-64 bg-dark-500 border-r border-gray-800 shadow-lg transform transition-all duration-300 ease-in-out lg:translate-x-0 hidden lg:block" id="sidebar">
+            <!-- Mobile Navigation Header (only visible on mobile) -->
+            <div class="mobile-nav-header hidden">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded flex items-center justify-center mr-3">
+                        <i class="fas fa-shield-alt text-black text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">VulnVault</span>
+                </div>
+                <button class="mobile-close-btn" id="mobile-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Regular sidebar header -->
+            <div class="p-6 border-b border-gray-800">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-white rounded flex items-center justify-center mr-3">
+                        <i class="fas fa-shield-alt text-black text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">VulnVault</span>
+                </div>
+            </div>
+            
+            <nav class="px-4 py-4">
+                
+                <div class="mb-6">
+                    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-2 px-3">Main</h3>
+                    <ul>
+                        <li class="mb-1">
+                            <a href="index.html" class="flex items-center px-3 py-2.5 text-black bg-white rounded-md nav-selected">
+                                <i class="fas fa-chart-pie w-5 h-5 mr-3 text-black"></i>
+                                <span class="text-black">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="submissions.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-bug w-5 h-5 mr-3"></i>
+                                <span>Submissions</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="reports.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-file-alt w-5 h-5 mr-3"></i>
+                                <span>Reports</span>
+                            </a>
+                        </li>
+                        <li class="mb-1">
+                            <a href="payouts.html" class="flex items-center px-3 py-2.5 text-gray-300 hover:bg-dark-200 hover:text-white rounded-md">
+                                <i class="fas fa-hand-holding-usd w-5 h-5 mr-3"></i>
+                                <span>Payouts</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            
+            <div class="absolute bottom-0 w-full p-4 border-t border-gray-800">
+                <div class="flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-gray-700 flex items-center justify-center mr-3">
+                        <span class="text-sm font-semibold text-white">DZ</span>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-white">Dawid Zabłocki</p>
+                        <p class="text-xs text-gray-400">Security Researcher</p>
+                    </div>
+                    <div class="ml-auto">
+                        <button class="text-gray-400 hover:text-white">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Improved Mobile Menu Toggle -->
+        <div class="fixed lg:hidden bottom-6 right-6 z-50">
+            <button id="mobile-menu-btn" class="bg-white text-black p-3 rounded-full shadow-lg hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-white focus:ring-opacity-50">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Main Content with improved mobile layout -->
+        <main class="flex-1 overflow-y-auto bg-dark-400">
+            <div class="p-6 md:p-8">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between mb-6 md:mb-8">
+                    <h1 class="text-2xl font-bold text-white mb-4 lg:mb-0 flex items-center">
+                        <i class="fas fa-shield-alt text-white mr-3"></i>
+                        VulnVault Dashboard
+                    </h1>
+                    
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="relative w-full sm:w-auto">
+                            <input type="text" placeholder="Search..." class="bg-dark-300 text-gray-300 border border-gray-700 rounded-md py-2 pl-10 pr-4 w-full focus:outline-none focus:border-white focus:ring-1 focus:ring-white">
+                            <i class="fas fa-search text-gray-400 absolute left-3 top-2.5"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- stats overview with improved cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-8">
+                    <div class="bg-card p-5 rounded-lg border border-gray-800 shadow-md stats-card">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-md indicator indicator-primary">
+                                <i class="fas fa-bug text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-400 text-sm font-medium">Total Submissions</h3>
+                                <p class="text-white text-2xl font-bold">127</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fas fa-arrow-up mr-1"></i> 12%
+                            </span>
+                            <span class="text-gray-400 ml-2">from last month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card p-5 rounded-lg border border-gray-800 shadow-md stats-card">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-md indicator indicator-success">
+                                <i class="fas fa-check-circle text-green-500 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-400 text-sm font-medium">Accepted</h3>
+                                <p class="text-white text-2xl font-bold">43</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fas fa-arrow-up mr-1"></i> 8%
+                            </span>
+                            <span class="text-gray-400 ml-2">from last month</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card p-5 rounded-lg border border-gray-800 shadow-md stats-card">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-md indicator indicator-warning">
+                                <i class="fas fa-clock text-yellow-500 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-400 text-sm font-medium">Pending</h3>
+                                <p class="text-white text-2xl font-bold">32</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-yellow-500 flex items-center">
+                                <i class="fas fa-minus mr-1"></i> 0%
+                            </span>
+                            <span class="text-gray-400 ml-2">no change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card p-5 rounded-lg border border-gray-800 shadow-md stats-card">
+                        <div class="flex items-center">
+                            <div class="p-3 rounded-md indicator indicator-success">
+                                <i class="fas fa-dollar-sign text-green-500 text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-gray-400 text-sm font-medium">Total Earned</h3>
+                                <p class="text-white text-2xl font-bold">$18,250</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 flex items-center text-sm">
+                            <span class="text-green-500 flex items-center">
+                                <i class="fas fa-arrow-up mr-1"></i> 24%
+                            </span>
+                            <span class="text-gray-400 ml-2">from last month</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- main dashboard content with improved mobile layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2">
+                        <!-- recent submissions with improved table -->
+                        <div class="bg-dark-300 rounded-lg border border-gray-800 shadow-md mb-6">
+                            <div class="p-5 border-b border-gray-800 flex justify-between items-center">
+                                <h2 class="text-lg font-semibold text-white">Recent Submissions</h2>
+                                <a href="submissions.html" class="text-sm text-blue-500 hover:text-blue-400">View All</a>
+                            </div>
+                            <div class="overflow-x-auto responsive-table">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="text-left text-xs font-semibold text-gray-400 border-b border-gray-800">
+                                            <th class="p-4">ID</th>
+                                            <th class="p-4">Title</th>
+                                            <th class="p-4">Company</th>
+                                            <th class="p-4">Severity</th>
+                                            <th class="p-4">Status</th>
+                                            <th class="p-4">Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                            <td class="p-4 text-gray-300">#BUG-429</td>
+                                            <td class="p-4 text-white font-medium">SQL Injection in User API</td>
+                                            <td class="p-4 text-gray-300">TechCorp</td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-red-900/30 text-red-500 rounded text-xs font-medium">Critical</span></td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-green-900/30 text-green-500 rounded text-xs font-medium">Accepted</span></td>
+                                            <td class="p-4 text-gray-300">Apr 12, 2025</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                            <td class="p-4 text-gray-300">#BUG-428</td>
+                                            <td class="p-4 text-white font-medium">XSS in Comments</td>
+                                            <td class="p-4 text-gray-300">SecureCorp</td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-orange-900/30 text-orange-500 rounded text-xs font-medium">High</span></td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-yellow-900/30 text-yellow-500 rounded text-xs font-medium">Pending</span></td>
+                                            <td class="p-4 text-gray-300">Apr 10, 2025</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                            <td class="p-4 text-gray-300">#BUG-427</td>
+                                            <td class="p-4 text-white font-medium">CSRF in Account Settings</td>
+                                            <td class="p-4 text-gray-300">FinTech Inc</td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-blue-900/30 text-blue-500 rounded text-xs font-medium">Medium</span></td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-green-900/30 text-green-500 rounded text-xs font-medium">Accepted</span></td>
+                                            <td class="p-4 text-gray-300">Apr 8, 2025</td>
+                                        </tr>
+                                        <tr class="border-b border-gray-800 hover:bg-dark-200">
+                                            <td class="p-4 text-gray-300">#BUG-426</td>
+                                            <td class="p-4 text-white font-medium">Open Redirect Vulnerability</td>
+                                            <td class="p-4 text-gray-300">E-Shop Global</td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-gray-900/30 text-gray-400 rounded text-xs font-medium">Low</span></td>
+                                            <td class="p-4"><span class="px-2 py-1 bg-red-900/30 text-red-500 rounded text-xs font-medium">Rejected</span></td>
+                                            <td class="p-4 text-gray-300">Apr 5, 2025</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <!-- submissions activity with improved chart -->
+                        <div class="bg-dark-300 rounded-lg border border-gray-800 shadow-md">
+                            <div class="p-5 border-b border-gray-800">
+                                <h2 class="text-lg font-semibold text-white">Submission Activity</h2>
+                            </div>
+                            <div class="p-5">
+                                <!-- activity chart -->
+                                <div class="h-64 flex items-end justify-between space-x-2">
+                                    <div class="w-full">
+                                        <div class="h-40 bg-dark-200 rounded-lg relative overflow-hidden">
+                                            <!-- chart bars (mockup) -->
+                                            <div class="absolute bottom-0 left-0 w-full h-full flex items-end justify-around px-2">
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 30%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 50%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 25%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 65%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 40%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 70%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 45%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 55%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 35%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 60%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 75%;"></div>
+                                                <div class="w-4 bg-white rounded-t-sm" style="height: 50%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="flex justify-between text-xs text-gray-500 mt-2">
+                                            <span>Jan</span>
+                                            <span>Feb</span>
+                                            <span>Mar</span>
+                                            <span>Apr</span>
+                                            <span>May</span>
+                                            <span>Jun</span>
+                                            <span>Jul</span>
+                                            <span>Aug</span>
+                                            <span>Sep</span>
+                                            <span>Oct</span>
+                                            <span>Nov</span>
+                                            <span>Dec</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <!-- success rate -->
+                        <div class="bg-dark-300 rounded-lg border border-gray-800 shadow-md mb-6">
+                            <div class="p-5 border-b border-gray-800">
+                                <h2 class="text-lg font-semibold text-white">Success Rate</h2>
+                            </div>
+                            <div class="p-5">
+                                <!-- success rate visualization -->
+                                <div class="flex flex-col items-center mb-4">
+                                    <div class="text-center mb-5">
+                                        <div class="text-4xl font-bold text-white mb-1">34%</div>
+                                        <div class="text-sm text-gray-400">Acceptance Rate</div>
+                                    </div>
+                                    
+                                    <div class="w-full max-w-xs bg-gray-800 h-2 rounded-full mb-6">
+                                        <div class="bg-green-500 h-2 rounded-full" style="width: 34%"></div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-3 w-full gap-3 text-center">
+                                        <div class="px-3 py-2 bg-dark-200 rounded-lg">
+                                            <p class="text-lg font-semibold text-green-500">43</p>
+                                            <p class="text-xs text-gray-400">Accepted</p>
+                                        </div>
+                                        <div class="px-3 py-2 bg-dark-200 rounded-lg">
+                                            <p class="text-lg font-semibold text-red-500">52</p>
+                                            <p class="text-xs text-gray-400">Rejected</p>
+                                        </div>
+                                        <div class="px-3 py-2 bg-dark-200 rounded-lg">
+                                            <p class="text-lg font-semibold text-yellow-500">32</p>
+                                            <p class="text-xs text-gray-400">Pending</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <!-- upcoming payouts -->
+                        <div class="bg-dark-300 rounded-lg border border-gray-800 shadow-md">
+                            <div class="p-5 border-b border-gray-800">
+                                <h2 class="text-lg font-semibold text-white">Upcoming Payouts</h2>
+                            </div>
+                            <div class="p-4">
+                                <div class="space-y-4">
+                                    <div class="flex justify-between items-center p-3 border border-gray-800 rounded-lg">
+                                        <div>
+                                            <p class="text-sm font-medium text-white">TechCorp</p>
+                                            <p class="text-xs text-gray-400">SQL Injection</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm font-semibold text-green-500">$3,500</p>
+                                            <p class="text-xs text-gray-400">Apr 15</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex justify-between items-center p-3 border border-gray-800 rounded-lg">
+                                        <div>
+                                            <p class="text-sm font-medium text-white">FinTech Inc</p>
+                                            <p class="text-xs text-gray-400">CSRF Vulnerability</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="text-sm font-semibold text-green-500">$1,500</p>
+                                            <p class="text-xs text-gray-400">Apr 18</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // mobile menu toggle 
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const sidebar = document.querySelector('aside');
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('fixed');
+            sidebar.classList.toggle('z-50');
+            sidebar.classList.toggle('inset-0');
+            sidebar.classList.toggle('mobile-menu-active');
+            
+            // show mobile navigation header
+            const mobileHeader = document.querySelector('.mobile-nav-header');
+            if (mobileHeader) {
+                mobileHeader.classList.toggle('hidden');
+                mobileHeader.classList.toggle('flex');
+            }
+        });
+        
+        // add close button functionality
+        const closeBtn = document.getElementById('mobile-close-btn');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function() {
+                const sidebar = document.querySelector('aside');
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('fixed', 'z-50', 'inset-0', 'mobile-menu-active');
+
+                // hide mobile navigation header
+                const mobileHeader = document.querySelector('.mobile-nav-header');
+                if (mobileHeader) {
+                    mobileHeader.classList.add('hidden');
+                    mobileHeader.classList.remove('flex');
+                }
+            });
+        }
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
